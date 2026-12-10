@@ -11,10 +11,29 @@ import { reports } from './routes/reports.js';
 const app = express();
 app.disable('x-powered-by');
 app.use(express.json({ limit: '64kb' }), cookieParser());
+const allowedOrigins = new Set(
+  (
+    process.env.CORS_ORIGIN ||
+    'https://interview-planner-7dvc.vercel.app,http://localhost:5173'
+  )
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean),
+);
+app.use((req, res, next) => {
+  const origin = req.headers.origin;
+  if (origin && allowedOrigins.has(origin)) {
+    res.set('Access-Control-Allow-Origin', origin);
+    res.set('Vary', 'Origin');
+    res.set('Access-Control-Allow-Credentials', 'true');
+    res.set('Access-Control-Allow-Headers', 'Content-Type');
+    res.set('Access-Control-Allow-Methods', 'GET,POST,OPTIONS');
+  }
+  if (req.method === 'OPTIONS') return res.sendStatus(204);
+  next();
+});
 app.use('/api', (req, res, next) => {
   res.set('Cache-Control', 'no-store');
-  if (req.method === 'POST' && req.headers['sec-fetch-site'] === 'cross-site')
-    return res.sendStatus(403);
   next();
 });
 app.use('/api/auth', auth);

@@ -1,5 +1,10 @@
+const apiBaseUrl = import.meta.env.VITE_API_URL || '/api';
+
 export async function api(path, options = {}) {
-  const response = await fetch('/api' + path, options);
+  const response = await fetch(apiBaseUrl + path, {
+    credentials: 'include',
+    ...options,
+  });
   if (!response.ok) {
     const body = await response.json().catch(() => ({}));
     const error = new Error(body.message || 'Request failed. Please try again.');

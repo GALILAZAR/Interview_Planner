@@ -14,7 +14,7 @@ Use Node.js 22.13+ (Node 24 recommended), npm, PostgreSQL 14+, and a Gemini API 
 6. Run `npm run db:setup` to create the tables, then `npm run dev` to start the API and frontend together.
 7. Open the Vite URL printed in the terminal (usually http://localhost:5173). Create an account, paste a job description, and supply a text-based résumé PDF or a description of your experience. Select **Generate interview plan**.
 
-The API runs on port 4000 by default. Vite proxies /api to that port during development. For a single-server build, run `npm run build` and `npm start`, then open http://localhost:4000. On a deployed HTTPS server, set NODE_ENV=production so session cookies require HTTPS.
+The API runs on port 4000 by default. Set `VITE_API_URL` in `frontend/.env` to configure the frontend API base URL; `/api` uses the Vite proxy during development and the same-origin API in a single-server build. For a single-server build, run `npm run build` and `npm start`, then open http://localhost:4000. On a deployed HTTPS server, set NODE_ENV=production so session cookies require HTTPS.
 
 ## Structure
 
